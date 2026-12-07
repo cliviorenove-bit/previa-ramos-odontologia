@@ -1,4 +1,4 @@
-/* Ramos Odontologia · comportamento do site (sem biblioteca, ~2 KB).
+/* Ramos Odontologia · comportamento do site (sem biblioteca, ~3 KB).
    Degrau 1 da escada: IntersectionObserver + CSS nativo. */
 (() => {
   const html = document.documentElement;
@@ -80,6 +80,37 @@
       const passo = item ? item.getBoundingClientRect().width + 24 : 400;
       trilho.scrollBy({ left: Number(b.dataset.dir) * passo, behavior: html.classList.contains('calmo') ? 'auto' : 'smooth' });
     }));
+  });
+
+  /* galeria presa: a altura da seção é 1 tela + o quanto as fotos andam (1 px de rolagem por 1 px andado) */
+  document.querySelectorAll('.horiz').forEach((h) => {
+    const palco = h.querySelector('.horiz__palco');
+    const trilho = h.querySelector('.galeria__trilho');
+    if (!palco || !trilho) return;
+    const medir = () => h.style.setProperty('--distancia', Math.max(0, trilho.scrollWidth - palco.clientWidth) + 'px');
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(trilho);
+    addEventListener('resize', medir);
+    calmoBtns.forEach((b) => b.addEventListener('click', () => requestAnimationFrame(medir)));
+    medir();
+  });
+
+  /* só com mouse: luz que segue o cursor nos cards e botões que puxam levemente para o cursor */
+  const fino = matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('.trat').forEach((c) => c.addEventListener('pointermove', (e) => {
+    if (!fino.matches) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+  document.querySelectorAll('main .btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      if (!fino.matches || html.classList.contains('calmo')) return;
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      b.style.translate = `${(x * 10).toFixed(1)}px ${(y * 8).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; });
   });
 
   /* WhatsApp: evento para o GTM quando ele existir */
