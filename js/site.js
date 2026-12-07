@@ -82,13 +82,26 @@
     }));
   });
 
-  /* galeria presa: a altura da seção é 1 tela + o quanto as fotos andam (1 px de rolagem por 1 px andado) */
+  /* galeria presa: a faixa (cabeçalho + fotos) anda D px de lado; a seção tem 1 tela + 0,72 x D de altura.
+     Cada foto recebe --ini e --fim: o trecho da rolagem (em % do "contain") em que o centro dela vai da borda direita à esquerda. */
   document.querySelectorAll('.horiz').forEach((h) => {
     const palco = h.querySelector('.horiz__palco');
-    const trilho = h.querySelector('.galeria__trilho');
-    if (!palco || !trilho) return;
-    const medir = () => h.style.setProperty('--distancia', Math.max(0, trilho.scrollWidth - palco.clientWidth) + 'px');
-    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(trilho);
+    const faixa = h.querySelector('.horiz__faixa') || h.querySelector('.galeria__trilho');
+    if (!palco || !faixa) return;
+    const itens = [...h.querySelectorAll('.galeria__item')];
+    const esquerda = (el) => { let x = 0; for (let e = el; e && e !== palco; e = e.offsetParent) x += e.offsetLeft; return x; };
+    const medir = () => {
+      const W = palco.clientWidth;
+      const D = Math.max(0, faixa.scrollWidth - W);
+      h.style.setProperty('--distancia', D + 'px');
+      if (!D) return;
+      itens.forEach((it) => {
+        const c = esquerda(it) + it.offsetWidth / 2;
+        it.style.setProperty('--ini', ((c - W) / D * 100).toFixed(2) + '%');
+        it.style.setProperty('--fim', (c / D * 100).toFixed(2) + '%');
+      });
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(faixa);
     addEventListener('resize', medir);
     calmoBtns.forEach((b) => b.addEventListener('click', () => requestAnimationFrame(medir)));
     medir();
@@ -96,12 +109,19 @@
 
   /* só com mouse: luz que segue o cursor nos cards e botões que puxam levemente para o cursor */
   const fino = matchMedia('(hover: hover) and (pointer: fine)');
-  document.querySelectorAll('.trat').forEach((c) => c.addEventListener('pointermove', (e) => {
-    if (!fino.matches) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }));
+  document.querySelectorAll('.trat').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      if (!fino.matches) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      if (html.classList.contains('calmo')) return;
+      /* o card inclina um pouco na direção do cursor */
+      c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
   document.querySelectorAll('main .btn').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       if (!fino.matches || html.classList.contains('calmo')) return;

@@ -35,7 +35,8 @@
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s24:96px;
   --r-sm:2px;--r-md:6px;--r-pill:999px;
   --largura:1200px;
-  --topo:76px;
+  --topo:86px;
+  --logo:240px;
   --facil:cubic-bezier(.2,.7,.2,1);
   --saida:cubic-bezier(.16,1,.3,1);
 }
@@ -116,7 +117,9 @@ h1,h2{font-family:var(--font-titulo)}
 .topo.rolado{box-shadow:0 1px 0 rgba(194,165,104,.25)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s6)}
 .topo__logo{display:block;flex:none}
-.topo__logo img{width:210px;height:auto}
+/* a palavra RAMOS ODONTOLOGIA fica a 23% da altura da logo (o dente desce mais): a logo desce 27% da própria altura para a palavra cair na linha do texto do menu */
+.topo__logo{translate:0 calc(var(--logo) * .2411 * .271)}
+.topo__logo img{width:var(--logo);height:auto}
 .menu{display:flex;align-items:center;gap:var(--s6)}
 .menu a{font-size:14px;font-weight:500;letter-spacing:.03em;text-decoration:none;color:var(--silver-light);opacity:.86;padding-block:6px;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
 .menu a:hover,.menu a[aria-current="page"]{opacity:1;border-bottom-color:var(--gold)}
@@ -176,7 +179,8 @@ h1,h2{font-family:var(--font-titulo)}
 
 /* ---------- tratamentos ---------- */
 .trats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
-.trat{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:0;text-decoration:none;color:inherit;overflow:clip;transition:border-color .3s var(--facil),box-shadow .3s var(--facil),translate .5s var(--saida)}
+.trat{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:0;text-decoration:none;color:inherit;overflow:clip;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .3s var(--facil),box-shadow .3s var(--facil),translate .5s var(--saida),transform .5s var(--saida)}
+.trat__img::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 30%,rgba(246,231,177,.38) 47%,rgba(255,255,255,.16) 53%,transparent 70%);translate:-110% 0;pointer-events:none}
 .trat:hover{border-color:var(--gold);box-shadow:var(--shadow-card)}
 @media (hover:hover){.trat:hover{translate:0 -6px}}
 /* luz dourada que segue o mouse dentro do card (posição pelo script) */
@@ -261,12 +265,15 @@ h1,h2{font-family:var(--font-titulo)}
 /* ---------- clínica (galeria por deslize, sem prender) ---------- */
 .galeria{position:relative;view-timeline:--galeria block}
 .galeria__trilho{display:flex;gap:var(--s6);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--s6),calc((100vw - var(--largura))/2 + var(--s6)));padding-inline:max(var(--s6),calc((100vw - var(--largura))/2 + var(--s6)));padding-bottom:var(--s6);scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.galeria__item{flex:0 0 auto;width:clamp(280px,38vw,520px);scroll-snap-align:start;margin:0}
+.galeria__item{position:relative;flex:0 0 auto;width:clamp(280px,38vw,520px);scroll-snap-align:start;margin:0}
 .galeria__item--alto{width:clamp(240px,26vw,360px)}
-.galeria__item .moldura{aspect-ratio:4/3;overflow:clip;background:var(--navy)}
+.galeria__item .moldura{position:relative;aspect-ratio:4/3;overflow:clip;background:var(--navy)}
 .galeria__item--alto .moldura{aspect-ratio:3/4}
+.galeria__item .moldura::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to top,rgba(4,7,42,.86),rgba(4,7,42,0));pointer-events:none}
 .galeria__item img{width:100%;height:100%;object-fit:cover}
-.galeria__item figcaption{margin-top:var(--s3);font-size:13px;line-height:20px;color:var(--ink-muted)}
+/* legenda dentro da foto: número em itálico dourado e o nome do ambiente */
+.galeria__item figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:baseline;gap:var(--s3);padding:var(--s4) var(--s6) var(--s6);color:#fff;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.01em}
+.galeria__n{font-family:var(--font-titulo);font-style:italic;font-variant-numeric:lining-nums;font-weight:500;font-size:clamp(34px,3.4vw,52px);line-height:.8;color:var(--gold-light)}
 .galeria__controles{display:flex;gap:var(--s2);justify-content:flex-end;margin-top:calc(-1 * var(--s8));margin-bottom:var(--s8)}
 .galeria__controles button{width:48px;height:48px;border:1px solid var(--line-strong);background:transparent;border-radius:var(--r-sm);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
 .galeria__controles button:hover{border-color:var(--gold);color:var(--gold-ink)}
@@ -336,13 +343,20 @@ h1,h2{font-family:var(--font-titulo)}
 .faq .resposta{padding:0 0 var(--s6);color:var(--ink-muted);max-width:72ch}
 
 /* ---------- agendar ---------- */
-.agendar__grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s16);align-items:center}
+.agendar{position:relative;overflow:clip;view-timeline:--agendar block}
+.agendar__marca{position:absolute;right:-7%;top:50%;width:min(680px,58vw);height:auto;opacity:.075;translate:0 -50%;pointer-events:none;z-index:0}
+.agendar>.wrap{position:relative;z-index:1}
+.agendar__grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s16);align-items:center;perspective:1600px}
 .etapas{list-style:none;margin-top:var(--s8);display:grid;gap:var(--s4)}
-.etapas li{display:grid;grid-template-columns:48px 1fr;gap:var(--s4);align-items:start}
-.etapas b{width:48px;height:48px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;color:var(--gold-ink)}
+.etapas li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:var(--s4);align-items:start}
+/* fio que liga um número ao próximo */
+.etapas li:not(:last-child)::before,.etapas li:not(:last-child)::after{content:"";position:absolute;left:23.5px;top:48px;width:1px;height:calc(100% - 48px + var(--s4))}
+.etapas li:not(:last-child)::before{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.etapas li:not(:last-child)::after{background:linear-gradient(var(--gold-light),var(--gold));transform-origin:50% 0}
+.etapas b{position:relative;isolation:isolate;width:48px;height:48px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;color:var(--gold-ink)}
 .etapas strong{display:block;font-family:var(--font-display);font-size:17px;font-weight:600}
 .etapas span{font-size:14px;line-height:22px;color:var(--ink-muted)}
-.cartao{background:var(--surface-raised);border:1px solid var(--line);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s6)}
+.cartao{position:relative;background:var(--surface-raised);border:1px solid var(--line);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s6)}
 .cartao .btn{width:100%}
 .contatos{list-style:none;display:grid;gap:var(--s4)}
 .contatos li{display:flex;gap:var(--s3)}
@@ -545,24 +559,91 @@ h1,h2{font-family:var(--font-titulo)}
 }
 @media (forced-colors:active){.acender span{color:CanvasText!important;background:none!important}}
 
-/* galeria da clínica presa no computador: rolar para baixo anda para o lado (receita 5b da efeitos-de-scroll) */
+/* galeria da clínica presa no computador: rolar para baixo anda para o lado (receita 5b da efeitos-de-scroll).
+   O cabeçalho é o 1º painel da faixa; as fotos são grandes e a que cruza o centro cresce, acende e mostra a legenda.
+   --ini e --fim (por foto) vêm do site.js: o trecho da rolagem em que o centro da foto vai da borda direita à esquerda. */
 @media (min-width:1024px){
   @supports (animation-timeline: view()){
-    html:not(.calmo) .horiz{height:calc(100svh + var(--distancia,180svh));view-timeline:--horiz block}
+    html:not(.calmo) .horiz{height:calc(100svh + var(--distancia,2400px) * .72);view-timeline:--horiz block}
     html:not(.calmo) .horiz__palco{position:sticky;top:0;height:100svh;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;padding-top:var(--topo)}
-    html:not(.calmo) .horiz .cabeca{margin-bottom:var(--s8)}
+    html:not(.calmo) .horiz__faixa{display:flex;align-items:center;width:max-content;animation:andar 1ms linear both;animation-timeline:--horiz;animation-range:contain}
+    html:not(.calmo) .horiz__intro{flex:none;box-sizing:content-box;width:min(430px,32cqw);max-width:none;margin:0;padding:0 0 0 max(var(--s6),calc((100cqw - var(--largura))/2 + var(--s6)))}
+    html:not(.calmo) .horiz .cabeca{margin-bottom:0}
     /* na página da clínica a galeria presa vem logo depois da capa: o próprio palco já dá o respiro */
     html:not(.calmo) .ambientes{padding-top:0}
     html:not(.calmo) .horiz .galeria__controles{display:none}
-    html:not(.calmo) .horiz .galeria__trilho{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;animation:andar 1ms linear both;animation-timeline:--horiz;animation-range:contain}
-    html:not(.calmo) .horiz .galeria__item{width:min(520px,56svh)}
-    html:not(.calmo) .horiz .galeria__item--alto{width:min(340px,38svh)}
+    html:not(.calmo) .horiz .galeria__trilho{width:max-content;overflow:visible;scroll-snap-type:none;gap:var(--s8);padding:0 calc((100cqw - min(64svh,620px) * 4 / 3) / 2) 0 var(--s16)}
+    html:not(.calmo) .horiz .galeria__item,html:not(.calmo) .horiz .galeria__item--alto{width:calc(min(64svh,620px) * 4 / 3)}
+    html:not(.calmo) .horiz .galeria__item--alto .moldura{aspect-ratio:4/3}
+    html:not(.calmo) .horiz .galeria__item{animation:foco 1ms linear both;animation-timeline:--horiz;animation-range:contain var(--ini,0%) contain var(--fim,100%)}
+    html:not(.calmo) .horiz .galeria__item .moldura::before{content:"";position:absolute;inset:0;z-index:1;background:var(--navy);pointer-events:none;animation:foco-sombra 1ms linear both;animation-timeline:--horiz;animation-range:contain var(--ini,0%) contain var(--fim,100%)}
+    html:not(.calmo) .horiz .galeria__item .moldura img{animation:paralaxe-x 1ms linear both;animation-timeline:--horiz;animation-range:contain var(--ini,0%) contain var(--fim,100%)}
+    html:not(.calmo) .horiz .galeria__item figcaption{animation:legenda-foco 1ms linear both;animation-timeline:--horiz;animation-range:contain var(--ini,0%) contain var(--fim,100%)}
     html:not(.calmo) .horiz__progresso{display:block}
     html:not(.calmo) .horiz__progresso span{animation:progresso 1ms linear both;animation-timeline:--horiz;animation-range:contain}
-    /* teclado: com foco visível dentro, volta a ser rolagem nativa */
-    html:not(.calmo) .horiz:has(:focus-visible) .galeria__trilho{animation:none;width:auto;overflow-x:auto}
+    /* teclado: com foco visível dentro, a faixa para e o palco rola de lado pelas setas */
+    html:not(.calmo) .horiz:has(:focus-visible) .horiz__faixa{animation:none}
+    html:not(.calmo) .horiz:has(:focus-visible) .horiz__palco{overflow-x:auto}
   }
 }
+/* celular e tablet: ao deslizar, a foto do meio cresce e as dos lados ficam menores e mais apagadas */
+@media (max-width:1023px){
+  @supports (animation-timeline: view(inline)){
+    html:not(.calmo) .galeria__item{animation:foco-desliza 1ms linear both;animation-timeline:view(inline);animation-range:cover 0% cover 100%}
+  }
+}
+@supports (animation-timeline: view()){
+  /* legendas das fotos entram depois da cortina */
+  .galeria__item figcaption{animation:revelar 1ms linear both;animation-timeline:--galeria;animation-range:entry 40% cover 45%}
+
+  /* cards de tratamento: sobem girando para o lugar, com o fio dourado, o brilho na foto e o texto em sequência */
+  .trats{perspective:1600px}
+  .trat{view-timeline:--trat block}
+  .trats>.trat.revela{animation:trat-entra 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  .trats>.trat.revela:nth-child(3n+2){animation-range:entry 7% entry 92%}
+  .trats>.trat.revela:nth-child(3n){animation-range:entry 14% entry 99%}
+  .trat::after{transform:none;animation:fio-x 1ms linear both;animation-timeline:--trat;animation-range:entry 70% cover 48%}
+  .trat__img::after{animation:varre 1ms linear both;animation-timeline:--trat;animation-range:cover 30% cover 60%}
+  .trat .h3{animation:titulo-sobe 1ms linear both;animation-timeline:--trat;animation-range:entry 55% cover 34%}
+  .trat__corpo p{animation:revelar 1ms linear both;animation-timeline:--trat;animation-range:entry 65% cover 40%}
+  .trat .link-seta{animation:seta-entra 1ms linear both;animation-timeline:--trat;animation-range:entry 85% cover 46%}
+
+  /* agendamento: o símbolo gira ao fundo, os números se acendem ligados por um fio e o cartão chega de lado */
+  .agendar__marca{animation:marca-gira 1ms linear both;animation-timeline:--agendar;animation-range:cover 0% cover 100%}
+  .etapas{view-timeline:--etapas block}
+  .etapas b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform-origin:50% 100%;animation:enche 1ms linear both;animation-timeline:--etapas;animation-range:cover 14% cover 20%}
+  .etapas b{animation:num-escuro 1ms linear both;animation-timeline:--etapas;animation-range:cover 14% cover 20%}
+  .etapas li>div{animation:revelar-esq 1ms linear both;animation-timeline:--etapas;animation-range:cover 10% cover 20%}
+  .etapas li:not(:last-child)::after{animation:fio-y 1ms linear both;animation-timeline:--etapas;animation-range:cover 20% cover 28%}
+  .etapas li:nth-child(2) b::before,.etapas li:nth-child(2) b{animation-range:cover 28% cover 34%}
+  .etapas li:nth-child(2)>div{animation-range:cover 24% cover 34%}
+  .etapas li:nth-child(2)::after{animation-range:cover 34% cover 42%}
+  .etapas li:nth-child(3) b::before,.etapas li:nth-child(3) b{animation-range:cover 42% cover 48%}
+  .etapas li:nth-child(3)>div{animation-range:cover 38% cover 48%}
+  .agendar .cartao{view-timeline:--cartao block;animation:cartao-entra 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .agendar .cartao::before{content:"";position:absolute;inset:-1px;border:1px solid var(--gold);pointer-events:none;animation:moldura-rola 1ms linear both;animation-timeline:--cartao;animation-range:entry 60% cover 50%}
+  .agendar .cartao .btn--ouro::after{animation:brilho-passa 1ms linear;animation-timeline:--cartao;animation-range:entry 100% cover 55%}
+  .contatos li{animation:revelar 1ms linear both;animation-timeline:--cartao;animation-range:entry 40% cover 36%}
+  .contatos li:nth-child(2){animation-range:entry 50% cover 40%}
+  .contatos li:nth-child(3){animation-range:entry 60% cover 44%}
+  .contatos li:nth-child(4){animation-range:entry 70% cover 48%}
+  .contatos li:nth-child(5){animation-range:entry 80% cover 52%}
+  .contatos svg{animation:prova-icone 1ms linear both;animation-timeline:--cartao;animation-range:entry 50% cover 52%}
+}
+
+@keyframes foco{0%{scale:.84}50%{scale:1}100%{scale:.84}}
+@keyframes foco-sombra{0%{opacity:.55}50%{opacity:0}100%{opacity:.55}}
+@keyframes paralaxe-x{from{translate:-8% 0;scale:1.2}to{translate:8% 0;scale:1.2}}
+@keyframes legenda-foco{0%,36%{opacity:0;transform:translateY(18px)}50%,100%{opacity:1;transform:none}}
+@keyframes foco-desliza{0%{scale:.9;opacity:.55}50%{scale:1;opacity:1}100%{scale:.9;opacity:.55}}
+@keyframes trat-entra{from{opacity:0;translate:0 96px;rotate:x 16deg;scale:.92}}
+@keyframes varre{from{translate:-110% 0}to{translate:110% 0}}
+@keyframes seta-entra{from{opacity:0;transform:translateX(-18px)}}
+@keyframes marca-gira{from{translate:0 -36%;rotate:-16deg;scale:.9}to{translate:0 -64%;rotate:10deg;scale:1.06}}
+@keyframes enche{from{scale:1 0}to{scale:1 1}}
+@keyframes num-escuro{from{color:var(--gold-ink)}to{color:var(--navy)}}
+@keyframes cartao-entra{from{opacity:0;translate:90px 0;rotate:y -14deg;scale:.94}}
+@keyframes moldura-rola{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
 
 @keyframes revelar{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @keyframes revelar-esq{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
@@ -610,6 +691,10 @@ html.calmo .origami__real{animation:none;opacity:1}
 html.calmo .trat:hover .trat__img img,html.calmo .post:hover .post__img img,html.calmo .caso:hover img{transform:none}
 html.calmo .trat:hover,html.calmo .btn{translate:none}
 html.calmo .trat::before,html.calmo .btn--ouro::after{display:none}
+html.calmo .trats>.trat.revela,html.calmo .agendar .cartao,html.calmo .contatos li,html.calmo .etapas li>div,html.calmo .trat__corpo p,html.calmo .trat .link-seta{animation-name:aparece}
+html.calmo .trat .h3,html.calmo .trat::after,html.calmo .trat__img::after,html.calmo .agendar__marca,html.calmo .agendar .cartao::before,html.calmo .agendar .cartao .btn--ouro::after,html.calmo .contatos svg,html.calmo .etapas li::after,html.calmo .etapas b::before,html.calmo .etapas b,html.calmo .galeria__item,html.calmo .galeria__item figcaption{animation:none}
+html.calmo .trat{transform:none}
+html.calmo .etapas b::before{scale:1 0}
 html.calmo .metodo__midia{display:none}
 html.calmo .passo__img{display:block}
 html.calmo .passo{min-height:0}
@@ -631,8 +716,7 @@ html.calmo .metodo__grade{grid-template-columns:minmax(0,760px);justify-content:
   .formacao{grid-template-columns:1fr}
 }
 @media (max-width:960px){
-  :root{--topo:68px}
-  .topo__logo img{width:180px}
+  :root{--topo:72px;--logo:196px}
   .menu-botao{display:inline-flex}
   .menu{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:var(--s4);background:var(--navy);padding:var(--s16) var(--s6);opacity:0;visibility:hidden;transition:opacity .3s var(--facil),visibility .3s}
   .menu a:not(.btn){font-family:var(--font-display);font-size:24px;letter-spacing:.04em}
@@ -704,6 +788,8 @@ html.calmo .metodo__grade{grid-template-columns:minmax(0,760px);justify-content:
   .faq summary{text-align:left}
   .faq .resposta{text-align:left}
   .etapas li{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .etapas li::before,.etapas li::after{display:none}
+  .agendar__marca{width:96vw;right:-34%;top:34%}
   .contatos li{flex-direction:column;align-items:center;text-align:center}
   .rodape__grade{grid-template-columns:1fr;text-align:center}
   .rodape__logo img{margin-inline:auto}
