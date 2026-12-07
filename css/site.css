@@ -189,15 +189,10 @@ h1,h2{font-family:var(--font-titulo)}
 .chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--r-pill);font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s}
 .chip:hover{border-color:var(--gold);color:var(--gold-ink)}
 
-/* ---------- faixa de tratamentos em letra grande (corre de lado com a rolagem) ---------- */
-.faixa{overflow:clip;padding-block:clamp(40px,6vw,88px);background:var(--surface);border-bottom:1px solid var(--line);view-timeline:--faixa block}
-.faixa__linha{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);width:max-content;white-space:nowrap;font-family:var(--font-titulo);font-size:clamp(44px,7.2vw,108px);line-height:1.08;font-weight:500;color:var(--ink)}
-.faixa__linha+.faixa__linha{margin-top:clamp(4px,1vw,14px)}
-.faixa__linha span:nth-of-type(even){font-style:italic;color:transparent;-webkit-text-stroke:1px var(--gold)}
-.faixa__linha--volta{translate:-12% 0}
-.faixa__linha--volta span:nth-of-type(odd){font-style:italic;color:transparent;-webkit-text-stroke:1px var(--gold)}
-.faixa__linha--volta span:nth-of-type(even){font-style:normal;color:var(--ink);-webkit-text-stroke:0}
-.faixa__linha i{flex:none;width:.2em;height:.2em;background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-deep));rotate:45deg}
+/* ---------- faixa de tratamentos: uma linha só, letra cheia, corre de lado com a rolagem ---------- */
+.faixa{overflow:clip;padding-block:clamp(26px,3.4vw,48px);background:var(--surface);border-bottom:1px solid var(--line);view-timeline:--faixa block}
+.faixa__linha{display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);width:max-content;white-space:nowrap;font-family:var(--font-titulo);font-size:clamp(30px,3.8vw,56px);line-height:1.15;font-weight:500;color:var(--ink);translate:-4% 0}
+.faixa__linha i{flex:none;width:7px;height:7px;background:var(--gold);rotate:45deg}
 
 /* ---------- manifesto + dente em facetas (o pico) ---------- */
 .manifesto{overflow:clip}
@@ -251,11 +246,11 @@ h1,h2{font-family:var(--font-titulo)}
 .doutor .acoes{margin-top:var(--s8)}
 
 /* ---------- clínica (galeria por deslize, sem prender) ---------- */
-.galeria{position:relative}
+.galeria{position:relative;view-timeline:--galeria block}
 .galeria__trilho{display:flex;gap:var(--s6);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--s6),calc((100vw - var(--largura))/2 + var(--s6)));padding-inline:max(var(--s6),calc((100vw - var(--largura))/2 + var(--s6)));padding-bottom:var(--s6);scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 .galeria__item{flex:0 0 auto;width:clamp(280px,38vw,520px);scroll-snap-align:start;margin:0}
 .galeria__item--alto{width:clamp(240px,26vw,360px)}
-.galeria__item .moldura{aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
+.galeria__item .moldura{aspect-ratio:4/3;overflow:clip;background:var(--navy)}
 .galeria__item--alto .moldura{aspect-ratio:3/4}
 .galeria__item img{width:100%;height:100%;object-fit:cover}
 .galeria__item figcaption{margin-top:var(--s3);font-size:13px;line-height:20px;color:var(--ink-muted)}
@@ -296,7 +291,7 @@ h1,h2{font-family:var(--font-titulo)}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
 .post{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
 .post:hover{border-color:var(--gold);box-shadow:var(--shadow-card)}
-.post__img{aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.post__img{aspect-ratio:16/10;overflow:clip;background:var(--navy)}
 .post__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--facil)}
 .post:hover .post__img img{transform:scale(1.04)}
 .post__corpo{padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);flex:1}
@@ -364,8 +359,14 @@ h1,h2{font-family:var(--font-titulo)}
 .capa .lead{margin-top:var(--s6);color:var(--ink-muted)}
 .capa .acoes{margin-top:var(--s8)}
 .capa__grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s12);align-items:center}
-.capa__img{aspect-ratio:4/3;overflow:hidden;background:var(--navy-raised)}
+.capa__img{aspect-ratio:4/3;overflow:clip;background:var(--navy-raised);position:relative}
 .capa__img img{width:100%;height:100%;object-fit:cover}
+/* moldura dourada fina por dentro da foto da capa (desenha-se ao abrir a página) */
+.capa__img::after{content:"";position:absolute;inset:clamp(10px,1.4vw,18px);border:1px solid rgba(246,231,177,.55);pointer-events:none}
+.dividido .p{display:inline-block}
+/* frase-chave em destaque no meio do texto (acende com a rolagem) */
+.prosa .realce{font-family:var(--font-titulo);font-size:clamp(26px,2.6vw,34px);line-height:1.22;font-weight:500;color:var(--ink);margin:var(--s12) 0;padding-left:var(--s6);border-left:2px solid var(--gold)}
+.prosa .realce em{font-style:italic}
 .migalhas{font-size:12px;letter-spacing:.04em;color:var(--ink-muted);margin-bottom:var(--s6)}
 .migalhas ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .migalhas li+li::before{content:"/";margin-right:6px;color:var(--gold)}
@@ -402,7 +403,7 @@ h1,h2{font-family:var(--font-titulo)}
 .autor img{width:88px;height:88px;object-fit:cover;object-position:50% 15%;border-radius:var(--r-pill)}
 .autor strong{font-family:var(--font-display);font-size:18px}
 .autor p{font-size:14px;line-height:22px;color:var(--ink-muted);margin:4px 0 0}
-.cta-box{margin:var(--s12) 0;padding:var(--s8);display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center}
+.cta-box{view-timeline:--cta block;margin:var(--s12) 0;padding:var(--s8);display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center}
 .cta-box h2{margin:0 0 6px!important;font-size:30px!important;font-weight:600}
 .cta-box p{margin:0!important;color:var(--ink-muted);font-size:15px;line-height:24px}
 .relacionados{margin-top:var(--s16)}
@@ -422,7 +423,22 @@ h1,h2{font-family:var(--font-titulo)}
 .heroi__foto::before{animation:aro-entra 1.6s var(--saida) .35s both}
 .heroi__foto::after{animation:aro-entra 1.6s var(--saida) .35s both,aro-gira 26s linear 1.95s infinite}
 .heroi .btn--ouro::after{animation:brilho 1.2s var(--facil) 1.5s}
+/* entrada da capa das páginas internas: migalhas, rótulo, título palavra por palavra, texto e botões.
+   A foto só assenta (nunca começa invisível) e a moldura dourada se desenha por cima. */
+.capa .migalhas{animation:entra .8s var(--saida) both}
+.capa .pilula{animation:entra .9s var(--saida) .08s both}
+.dividido .p{animation:palavra-sobe 1.05s var(--saida) calc(.16s + var(--i,0) * .055s) both}
+.capa .caption{animation:entra 1s var(--saida) .42s both}
+.capa .lead{animation:entra 1s var(--saida) .5s both}
+.capa .meta-artigo{animation:entra 1s var(--saida) .58s both}
+.capa .acoes{animation:entra 1s var(--saida) .64s both}
+.capa__img img,.capa-artigo img{animation:capa-assenta 1.8s var(--saida) .05s both}
+.capa__img::after{animation:moldura 1.4s var(--saida) .6s both}
+.capa .btn--ouro::after{animation:brilho 1.2s var(--facil) 1.5s}
 @keyframes entra{from{opacity:0;transform:translateY(22px)}}
+@keyframes palavra-sobe{from{transform:translateY(100%);clip-path:inset(-.3em -.3em 100% -.3em)}to{transform:none;clip-path:inset(-.3em)}}
+@keyframes capa-assenta{from{scale:1.14}}
+@keyframes moldura{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
 @keyframes linha-sobe{from{transform:translateY(108%)}}
 @keyframes foto-sobe{from{transform:translateY(6%) scale(.97)}}
 @keyframes fundo-entra{from{transform:scale(1.14)}}
@@ -445,9 +461,8 @@ h1,h2{font-family:var(--font-titulo)}
   .rolar-dica{animation:some 1ms linear both;animation-timeline:scroll(root);animation-range:0 20svh}
   /* títulos sobem de dentro de uma máscara */
   .cabeca .h2,.doutor .h2,.agendar__grade .h2{animation:titulo-sobe 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-  /* faixa de tratamentos: as duas linhas correm em sentidos opostos */
+  /* faixa de tratamentos: a linha corre para a esquerda enquanto a página desce */
   .faixa__linha{animation:faixa-vai 1ms linear both;animation-timeline:--faixa;animation-range:cover 0% cover 100%}
-  .faixa__linha--volta{animation-name:faixa-volta}
   /* fotos abrem como cortina, com a imagem assentando por dentro */
   .trat__img{animation:cortina-sobe 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
   .trat__img img{animation:assenta 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
@@ -462,6 +477,25 @@ h1,h2{font-family:var(--font-titulo)}
   .origami__real{animation:real-surge 1ms linear both;animation-timeline:--origami;animation-range:cover 46% cover 56%}
   /* barra de leitura */
   .progresso{animation:progresso 1ms linear both;animation-timeline:scroll(root)}
+  /* capa das páginas internas: a foto desce devagar por dentro da moldura e o texto sobe e esmaece */
+  .capa__img img{animation:capa-assenta 1.8s var(--saida) .05s both,capa-paralaxe 1ms linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100svh}
+  .capa__grade>:first-child{animation:capa-texto 1ms linear both;animation-timeline:scroll(root);animation-range:0 85svh}
+  /* títulos do texto longo também sobem da máscara */
+  .prosa h2{animation:titulo-sobe 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  /* blocos que entram subindo */
+  .resumo,.cta-box,.faq details,.local>div{animation:revelar 1ms linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
+  .local>div:nth-child(2){animation-range:entry 10% entry 80%}
+  .local>div:nth-child(3){animation-range:entry 15% entry 90%}
+  /* o brilho passa pelo botão da caixa de agendamento quando ela chega ao meio da tela */
+  .cta-box .btn--ouro::after{animation:brilho-passa 1ms linear;animation-timeline:--cta;animation-range:entry 90% cover 60%}
+  /* fotos dos artigos e da galeria abrem como cortina */
+  .post__img{animation:cortina-sobe 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  .post__img img{animation:assenta 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  .galeria__item .moldura{animation:cortina-sobe 1ms linear both;animation-timeline:--galeria;animation-range:entry 0% entry 70%}
+  .galeria__item:nth-child(2) .moldura{animation-range:entry 8% entry 78%}
+  .galeria__item:nth-child(3) .moldura{animation-range:entry 16% entry 86%}
+  .galeria__item:nth-child(n+4) .moldura{animation-range:entry 24% entry 94%}
+  .galeria__item .moldura img{animation:assenta 1ms linear both;animation-timeline:--galeria;animation-range:entry 0% cover 50%}
 }
 /* frase do manifesto acende com a rolagem (troca de cor: vale também no modo calmo) */
 @supports (animation-timeline: view()) and ((background-clip: text) or (-webkit-background-clip: text)){
@@ -476,6 +510,8 @@ h1,h2{font-family:var(--font-titulo)}
     html:not(.calmo) .horiz{height:calc(100svh + var(--distancia,180svh));view-timeline:--horiz block}
     html:not(.calmo) .horiz__palco{position:sticky;top:0;height:100svh;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;padding-top:var(--topo)}
     html:not(.calmo) .horiz .cabeca{margin-bottom:var(--s8)}
+    /* na página da clínica a galeria presa vem logo depois da capa: o próprio palco já dá o respiro */
+    html:not(.calmo) .ambientes{padding-top:0}
     html:not(.calmo) .horiz .galeria__controles{display:none}
     html:not(.calmo) .horiz .galeria__trilho{width:max-content;overflow:visible;scroll-snap-type:none;padding-bottom:0;animation:andar 1ms linear both;animation-timeline:--horiz;animation-range:contain}
     html:not(.calmo) .horiz .galeria__item{width:min(520px,56svh)}
@@ -495,8 +531,7 @@ h1,h2{font-family:var(--font-titulo)}
 @keyframes facetas-gira{to{transform:rotate(9deg) translateY(-6%)}}
 @keyframes some{to{opacity:0}}
 @keyframes titulo-sobe{from{transform:translateY(42%);clip-path:inset(-.3em -.3em 100% -.3em)}to{transform:none;clip-path:inset(-.3em -.3em -.3em -.3em)}}
-@keyframes faixa-vai{from{translate:0 0}to{translate:-26% 0}}
-@keyframes faixa-volta{from{translate:-26% 0}to{translate:0 0}}
+@keyframes faixa-vai{from{translate:-4% 0}to{translate:-24% 0}}
 @keyframes cortina-sobe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes cortina-lado{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes assenta{from{scale:1.24}to{scale:1}}
@@ -506,6 +541,9 @@ h1,h2{font-family:var(--font-titulo)}
 @keyframes vetor-some{to{opacity:0}}
 @keyframes real-surge{to{opacity:1}}
 @keyframes progresso{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes capa-paralaxe{from{transform:scale(1.08)}to{transform:translateY(3.5%) scale(1.08)}}
+@keyframes capa-texto{to{transform:translateY(-10%);opacity:.35}}
+@keyframes brilho-passa{from{transform:translateX(0) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
 .progresso{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:60}
 @supports not (animation-timeline: view()){.progresso{display:none}.origami__vetor{display:none}.origami__real{opacity:1}}
 
@@ -514,6 +552,8 @@ html.calmo .revela,html.calmo .revela-esq,html.calmo .cabeca .h2,html.calmo .dou
 html.calmo .heroi__foto,html.calmo .heroi__fundo img,html.calmo .heroi__texto,html.calmo .facetas .gira,html.calmo .rolar-dica,html.calmo .faixa__linha,html.calmo .trat__img img,html.calmo .caso.cortina img{animation:none}
 html.calmo .heroi .linha>span,html.calmo .heroi__texto>*,html.calmo .heroi__foto img,html.calmo .heroi__fundo,html.calmo .heroi__foto::before,html.calmo .heroi__foto::after,html.calmo .heroi .btn--ouro::after{animation:none}
 html.calmo .facetas{animation-name:aparece}
+html.calmo .capa .migalhas,html.calmo .capa .pilula,html.calmo .dividido .p,html.calmo .capa .caption,html.calmo .capa .lead,html.calmo .capa .meta-artigo,html.calmo .capa .acoes,html.calmo .capa__img img,html.calmo .capa-artigo img,html.calmo .capa__img::after,html.calmo .capa .btn--ouro::after,html.calmo .capa__grade>:first-child,html.calmo .post__img img,html.calmo .galeria__item .moldura img{animation:none}
+html.calmo .prosa h2,html.calmo .resumo,html.calmo .cta-box,html.calmo .faq details,html.calmo .local>div,html.calmo .post__img,html.calmo .galeria__item .moldura{animation-name:aparece}
 html.calmo .origami .peca,html.calmo .origami__vetor{animation:none;opacity:0}
 html.calmo .origami__real{animation:none;opacity:1}
 html.calmo .trat:hover .trat__img img,html.calmo .post:hover .post__img img,html.calmo .caso:hover img{transform:none}
