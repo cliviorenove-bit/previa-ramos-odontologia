@@ -109,6 +109,17 @@
 
   /* só com mouse: luz que segue o cursor nos cards e botões que puxam levemente para o cursor */
   const fino = matchMedia('(hover: hover) and (pointer: fine)');
+  /* seção de sorrisos: brilho dourado do fundo segue o mouse */
+  document.querySelectorAll('.casos').forEach((sec) => {
+    sec.addEventListener('pointermove', (e) => {
+      if (!fino.matches || html.classList.contains('calmo')) return;
+      const r = sec.getBoundingClientRect();
+      sec.style.setProperty('--lx', (e.clientX - r.left) + 'px');
+      sec.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+      sec.classList.add('com-luz');
+    });
+    sec.addEventListener('pointerleave', () => sec.classList.remove('com-luz'));
+  });
   document.querySelectorAll('.trat').forEach((c) => {
     c.addEventListener('pointermove', (e) => {
       if (!fino.matches) return;

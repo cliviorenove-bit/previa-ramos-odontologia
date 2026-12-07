@@ -289,6 +289,30 @@ h1,h2{font-family:var(--font-titulo)}
 
 /* ---------- casos ---------- */
 .casos__grade{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:var(--s4)}
+/* fundo da seção: linhas finas de planejamento (como um desenho técnico do sorriso), círculos de proporção,
+   régua, cruzes nas interseções, luz correndo pelas linhas e um brilho que segue o mouse */
+.casos{position:relative;overflow:clip;view-timeline:--casos block}
+.casos>.wrap{position:relative;z-index:1}
+.casos__fundo{position:absolute;inset:0;pointer-events:none;z-index:0;container-type:size}
+.cl{position:absolute;display:block;overflow:clip}
+.cl--h{left:0;right:0;top:var(--t);height:1px;background:linear-gradient(90deg,transparent,rgba(194,165,104,.28) 10%,rgba(194,165,104,.28) 90%,transparent);transform-origin:0 50%}
+.cl--v{top:0;bottom:0;left:var(--l);width:1px;background:linear-gradient(transparent,rgba(194,165,104,.24) 10%,rgba(194,165,104,.24) 90%,transparent);transform-origin:50% 0}
+/* luz que corre pela linha, sem parar (só o modo calmo para) */
+.cl::after{content:"";position:absolute;left:0;top:0;pointer-events:none}
+.cl--h::after{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);animation:corre-x 9s linear var(--d,0s) infinite}
+.cl--v::after{width:1px;height:160px;background:linear-gradient(transparent,var(--gold-light),transparent);animation:corre-y 9s linear var(--d,0s) infinite}
+.regua{position:absolute;left:var(--l);top:var(--t);width:min(260px,24vw);height:8px;background:repeating-linear-gradient(90deg,rgba(194,165,104,.55) 0 1px,transparent 1px 12px);transform-origin:0 0}
+.regua::after{content:"";position:absolute;left:0;top:0;width:100%;height:12px;background:repeating-linear-gradient(90deg,rgba(194,165,104,.8) 0 1px,transparent 1px 60px)}
+.cruz{position:absolute;left:var(--l);top:var(--t);width:17px;height:17px;margin:-8.5px 0 0 -8.5px}
+.cruz::before,.cruz::after{content:"";position:absolute;background:var(--gold)}
+.cruz::before{left:8px;top:0;width:1px;height:17px}
+.cruz::after{left:0;top:8px;width:17px;height:1px}
+.casos__arcos{position:absolute;right:-10%;top:50%;width:min(1020px,84vw);height:auto;translate:0 -50%;fill:none;stroke:rgba(194,165,104,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+.casos__arcos *{vector-effect:non-scaling-stroke}
+.casos__arcos .tracejado{stroke:rgba(194,165,104,.42);stroke-dasharray:2 9;transform-box:fill-box;transform-origin:50% 50%}
+.casos__arcos .espiral{stroke:rgba(194,165,104,.32)}
+.casos__luz{position:absolute;left:0;top:0;z-index:0;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:radial-gradient(closest-side,rgba(194,165,104,.17),rgba(194,165,104,.05) 55%,transparent);translate:var(--lx,50vw) var(--ly,50%);opacity:0;transition:opacity .6s var(--facil);pointer-events:none}
+.casos.com-luz .casos__luz{opacity:1}
 .caso{position:relative;margin:0;overflow:clip;background:var(--navy-raised)}
 .caso img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--facil)}
 .caso:hover img{transform:scale(1.04)}
@@ -357,11 +381,12 @@ h1,h2{font-family:var(--font-titulo)}
 .etapas strong{display:block;font-family:var(--font-display);font-size:17px;font-weight:600}
 .etapas span{font-size:14px;line-height:22px;color:var(--ink-muted)}
 .cartao{position:relative;background:var(--surface-raised);border:1px solid var(--line);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s6)}
-/* agendamento: cartão de cantos arredondados; um brilho dourado corre pela borda (gira com a rolagem) */
+/* agendamento: cartão de cantos arredondados; um brilho dourado corre pela borda sem parar
+   (vale também com o Windows em "reduzir movimento"; só o botão Reduzir animações para) */
 @property --giro{syntax:"<angle>";inherits:false;initial-value:200deg}
 .agendar .cartao{border-radius:20px;border-color:color-mix(in srgb,var(--gold) 26%,transparent)}
 @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
-  .agendar .cartao::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:2px;pointer-events:none;background:conic-gradient(from var(--giro),transparent 0deg,transparent 150deg,rgba(194,165,104,.3) 220deg,var(--gold) 290deg,var(--gold-light) 330deg,#fff 350deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .agendar .cartao::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:2px;pointer-events:none;background:conic-gradient(from var(--giro),transparent 0deg,transparent 150deg,rgba(194,165,104,.3) 220deg,var(--gold) 290deg,var(--gold-light) 330deg,#fff 350deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:giro-borda 4.5s linear infinite}
 }
 .cartao .btn{width:100%}
 .contatos{list-style:none;display:grid;gap:var(--s4)}
@@ -510,13 +535,22 @@ h1,h2{font-family:var(--font-titulo)}
   .passo__num::before{animation:num-acende 1ms linear both;animation-timeline:--num;animation-range:cover calc(50vh - 16px) cover calc(50vh + 24px)}
   .passo .h2{animation:titulo-sobe 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   .passo>p,.passo>ul,.passo__img{animation:revelar 1ms linear both;animation-timeline:--passo;animation-range:cover 8% cover 28%}
+  /* casos: as linhas do fundo se desenham, as cruzes giram para o lugar e os círculos giram com a rolagem */
+  .cl--h{animation:fio-x 1ms linear both;animation-timeline:--casos;animation-range:cover calc(4% + var(--o,0%)) cover calc(26% + var(--o,0%))}
+  .cl--v{animation:fio-y 1ms linear both;animation-timeline:--casos;animation-range:cover calc(4% + var(--o,0%)) cover calc(30% + var(--o,0%))}
+  .regua{animation:fio-x 1ms linear both;animation-timeline:--casos;animation-range:cover 16% cover 34%}
+  .cruz{animation:cruz-entra 1ms linear both;animation-timeline:--casos;animation-range:cover calc(18% + var(--o,0%)) cover calc(26% + var(--o,0%))}
+  .casos__arcos{animation:arcos-gira 1ms linear both;animation-timeline:--casos;animation-range:cover 0% cover 100%}
+  .casos__arcos .tracejado{animation:arco-contra 1ms linear both;animation-timeline:--casos;animation-range:cover 0% cover 100%}
+  .casos__fundo{animation:fundo-desliza 1ms linear both;animation-timeline:--casos;animation-range:cover 0% cover 100%}
   /* casos: cada descrição aparece em sequência (ponto, fio, rótulo) */
-  .anot:nth-child(2){--o:5%}
-  .anot:nth-child(3){--o:10%}
-  .anot:nth-child(4){--o:15%}
-  .anot__ponto{animation:ponto-entra 1ms linear both;animation-timeline:--anotado;animation-range:cover calc(var(--o,0%) + 22%) cover calc(var(--o,0%) + 26%)}
-  .anot__linha{animation:fio-y 1ms linear both;animation-timeline:--anotado;animation-range:cover calc(var(--o,0%) + 24%) cover calc(var(--o,0%) + 29%)}
-  .anot__rotulo{animation:rotulo-entra 1ms linear both;animation-timeline:--anotado;animation-range:cover calc(var(--o,0%) + 27%) cover calc(var(--o,0%) + 32%)}
+  /* a sequência acaba antes de a foto entrar inteira: com a foto toda na tela, as 4 descrições já estão completas */
+  .anot:nth-child(2){--o:10%}
+  .anot:nth-child(3){--o:20%}
+  .anot:nth-child(4){--o:30%}
+  .anot__ponto{animation:ponto-entra 1ms linear both;animation-timeline:--anotado;animation-range:entry calc(var(--o,0%) + 40%) entry calc(var(--o,0%) + 50%)}
+  .anot__linha{animation:fio-y 1ms linear both;animation-timeline:--anotado;animation-range:entry calc(var(--o,0%) + 44%) entry calc(var(--o,0%) + 56%)}
+  .anot__rotulo{animation:rotulo-entra 1ms linear both;animation-timeline:--anotado;animation-range:entry calc(var(--o,0%) + 50%) entry calc(var(--o,0%) + 62%)}
   .anot--baixo .anot__rotulo{--dy:-10px}
   /* herói: foto desce devagar, facetas giram, texto sobe e some */
   .heroi__foto{animation:heroi-foto 1ms linear both;animation-timeline:scroll(root);animation-range:0 100svh}
@@ -629,7 +663,6 @@ h1,h2{font-family:var(--font-titulo)}
   .etapas li:nth-child(3) b::before,.etapas li:nth-child(3) b{animation-range:cover 42% cover 48%}
   .etapas li:nth-child(3)>div{animation-range:cover 38% cover 48%}
   .agendar .cartao{view-timeline:--cartao block;animation:cartao-entra 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-  .agendar .cartao::before{animation:giro-borda 1ms linear both;animation-timeline:--cartao;animation-range:entry 0% exit 100%}
   .agendar .cartao .btn--ouro::after{animation:brilho-passa 1ms linear;animation-timeline:--cartao;animation-range:entry 100% cover 55%}
   .contatos li{animation:revelar 1ms linear both;animation-timeline:--cartao;animation-range:entry 40% cover 36%}
   .contatos li:nth-child(2){animation-range:entry 50% cover 40%}
@@ -651,7 +684,13 @@ h1,h2{font-family:var(--font-titulo)}
 @keyframes enche{from{scale:1 0}to{scale:1 1}}
 @keyframes num-escuro{from{color:var(--gold-ink)}to{color:var(--navy)}}
 @keyframes cartao-entra{from{opacity:0;translate:90px 0;rotate:y -14deg;scale:.94}}
-@keyframes giro-borda{from{--giro:0deg}to{--giro:900deg}}
+@keyframes giro-borda{from{--giro:0deg}to{--giro:360deg}}
+@keyframes corre-x{from{translate:-160px 0}to{translate:calc(100cqw + 160px) 0}}
+@keyframes corre-y{from{translate:0 -160px}to{translate:0 calc(100cqh + 160px)}}
+@keyframes cruz-entra{from{opacity:0;scale:0;rotate:-90deg}to{opacity:.8;scale:1;rotate:0deg}}
+@keyframes arcos-gira{0%{rotate:-30deg;scale:.86;opacity:0}22%{opacity:1}100%{rotate:28deg;scale:1.04;opacity:1}}
+@keyframes arco-contra{from{rotate:50deg}to{rotate:-70deg}}
+@keyframes fundo-desliza{from{translate:0 -28px}to{translate:0 28px}}
 
 @keyframes revelar{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @keyframes revelar-esq{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
@@ -702,6 +741,8 @@ html.calmo .trat::before,html.calmo .btn--ouro::after{display:none}
 html.calmo .trats>.trat.revela,html.calmo .agendar .cartao,html.calmo .contatos li,html.calmo .etapas li>div,html.calmo .trat__corpo p,html.calmo .trat .link-seta{animation-name:aparece}
 html.calmo .trat .h3,html.calmo .trat::after,html.calmo .trat__img::after,html.calmo .agendar__marca,html.calmo .agendar .cartao::before,html.calmo .agendar .cartao .btn--ouro::after,html.calmo .contatos svg,html.calmo .etapas li::after,html.calmo .etapas b::before,html.calmo .etapas b,html.calmo .galeria__item,html.calmo .galeria__item figcaption{animation:none}
 html.calmo .trat{transform:none}
+html.calmo .cl,html.calmo .cl::after,html.calmo .regua,html.calmo .cruz,html.calmo .casos__arcos,html.calmo .casos__arcos .tracejado,html.calmo .casos__fundo{animation:none}
+html.calmo .cl::after,html.calmo .casos__luz{display:none}
 html.calmo .etapas b::before{scale:1 0}
 html.calmo .metodo__midia{display:none}
 html.calmo .passo__img{display:block}
@@ -793,6 +834,8 @@ html.calmo .metodo__grade{grid-template-columns:minmax(0,760px);justify-content:
   .local{grid-template-columns:1fr;justify-items:center}
   .local div{flex-direction:column;align-items:center;text-align:center}
   .casos__grade{grid-template-columns:1fr}
+  .cl--meio,.regua{display:none}
+  .casos__arcos{width:150vw;right:-75%;top:62%}
   .anot__rotulo{font-size:11.5px;line-height:14px;padding:5px 9px 4px;white-space:normal;width:max-content;max-width:8.4em;text-align:center}
   .depo{align-items:center;text-align:center}
   .depo figcaption{align-items:center}
