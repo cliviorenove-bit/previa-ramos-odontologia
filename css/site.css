@@ -257,6 +257,7 @@ h1,h2{font-family:var(--font-titulo)}
 .doutor__foto::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border:1px solid var(--gold);z-index:-1}
 .doutor__selo{position:absolute;right:-12px;bottom:24px;background:var(--navy);color:var(--silver-light);padding:var(--s4) var(--s6);font-family:var(--font-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-left:3px solid var(--gold)}
 .doutor__selo small{display:block;font-family:var(--font-sans);font-size:12px;letter-spacing:.04em;text-transform:none;color:#a9abbb;margin-top:2px}
+.junto{white-space:nowrap}
 .formacao{list-style:none;margin-top:var(--s8);display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--s8)}
 .formacao li{display:flex;gap:var(--s3);font-size:15px;line-height:22px;color:var(--ink)}
 .formacao svg{width:20px;height:20px;flex:none;color:var(--gold);margin-top:1px}
