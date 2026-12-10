@@ -827,7 +827,7 @@ html.calmo .metodo__grade{grid-template-columns:minmax(0,760px);justify-content:
   .passo li{text-align:left}
   .doutor__foto{max-width:360px;margin-inline:auto}
   .doutor__selo{right:50%;transform:translateX(50%);bottom:-20px;white-space:nowrap}
-  .formacao{justify-items:center;gap:var(--s5)}
+  .formacao{justify-items:center;gap:var(--s6)}
   .formacao li{flex-direction:column;align-items:center;text-align:center;gap:var(--s2);max-width:320px}
   .galeria__controles{justify-content:center;margin-top:0}
   .galeria__item{width:82vw}
